@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0a0713" />
+  <title>Q8Milli Store</title>
+  <meta name="description" content="Modded accounts loaded with cash, rank and unlocks. Fast delivery, secure checkout, custom boosts on request." />
+  <meta property="og:title" content="Q8Milli Store" />
+  <meta property="og:description" content="Modded accounts loaded with cash, rank and unlocks. Fast delivery, custom boosts on request." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/store.css" />
+</head>
+<body id="top">
+  <div class="announce" id="announce" hidden></div>
+
+  <header class="nav" id="nav">
+    <a href="/" class="logo js-logo"></a>
+    <label class="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search" type="search" placeholder="Search accounts..." autocomplete="off" />
+    </label>
+    <nav class="nav-links">
+      <a href="#shop">Shop</a>
+      <a href="#reviews" class="js-has-reviews" hidden>Reviews</a>
+      <a href="#faq" class="js-has-faq" hidden>FAQ</a>
+      <button class="link" data-account="orders">My orders</button>
+    </nav>
+    <button class="search-toggle" id="searchToggle" aria-label="Search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
+    <button class="account-btn" data-account aria-label="My account">
+      <span class="account-avatar js-account-avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+      <span class="account-label js-account-label">Sign in</span>
+    </button>
+    <button class="cart-btn" data-open-modal="cart" aria-label="Open cart">
+      <svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg>
+      <span class="cart-count js-cart-count" id="cartCount">0</span>
+    </button>
+  </header>
+
+  <!-- Phone / small tablet: app-style bottom navigation -->
+  <nav class="tabbar" aria-label="Main">
+    <a href="#top" class="active" data-tabbar="home">
+      <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/></svg>Home</a>
+    <a href="#shop" data-tabbar="shop">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Shop</a>
+    <button data-account>
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="js-tab-account">Sign in</span></button>
+    <button data-open-modal="cart">
+      <svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg>
+      <span class="cart-count js-cart-count">0</span>Cart</button>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-media" id="heroMedia"></div>
+    <div class="hero-glow g1"></div>
+    <div class="hero-glow g2"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-inner">
+      <span class="kicker" id="heroKicker"><span class="dot"></span><span class="txt"></span></span>
+      <h1 id="heroTitle"></h1>
+      <p id="heroSubtitle"></p>
+      <div class="hero-cta">
+        <a href="#shop" class="btn btn-lg">Shop accounts
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-lg ghost js-telegram" target="_blank" rel="noopener" hidden>
+          <svg viewBox="0 0 24 24"><path d="m21.5 3.5-19 7.4 6.6 2.4L18 7l-7 8 7.5 5.5z"/></svg>Custom boost</a>
+        <a class="btn btn-lg ghost js-discord" target="_blank" rel="noopener" hidden>Join our Discord</a>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <a href="#shop" class="scroll-hint" aria-label="Scroll to shop"><span></span></a>
+  </section>
+
+  <section class="trust">
+    <div class="trust-item reveal"><div class="ti-icon"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><div><strong>Fast delivery</strong><small>Most orders in under 10 min</small></div></div>
+    <div class="trust-item reveal"><div class="ti-icon"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><div><strong>Secure checkout</strong><small>Your details stay private</small></div></div>
+    <div class="trust-item reveal"><div class="ti-icon"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></svg></div><div><strong>Full access</strong><small>Change the login to your own</small></div></div>
+    <div class="trust-item reveal"><div class="ti-icon"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><div><strong>24/7 support</strong><small>Real people, fast replies</small></div></div>
+  </section>
+
+  <section id="shop" class="section">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">The vault</span>
+        <h2>Shop accounts</h2>
+      </div>
+      <div class="sort">
+        <label for="sort">Sort</label>
+        <select id="sort">
+          <option value="featured">Featured</option>
+          <option value="new">Newest</option>
+          <option value="low">Price: low to high</option>
+          <option value="high">Price: high to low</option>
+        </select>
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid">
+      <div class="card skeleton"></div><div class="card skeleton"></div><div class="card skeleton"></div>
+    </div>
+    <div class="empty" id="emptyGrid" hidden>
+      <p>No accounts match your search.</p>
+      <button class="btn ghost" id="clearFilters">Clear filters</button>
+    </div>
+  </section>
+
+  <section id="reviews" class="section" hidden>
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Reviews</span>
+        <h2>What buyers say</h2>
+      </div>
+      <div class="rating-summary" id="ratingSummary"></div>
+    </div>
+    <div class="reviews" id="reviewsList"></div>
+  </section>
+
+  <section id="faq" class="section narrow" hidden>
+    <div class="section-head center">
+      <div>
+        <span class="eyebrow">FAQ</span>
+        <h2>Questions? Answered.</h2>
+      </div>
+    </div>
+    <div class="faq" id="faqList"></div>
+  </section>
+
+  <section class="section" id="boost" hidden>
+    <div class="boost reveal">
+      <div class="boost-icon"><svg viewBox="0 0 24 24"><path d="m21.5 3.5-19 7.4 6.6 2.4L18 7l-7 8 7.5 5.5z"/></svg></div>
+      <div class="boost-text">
+        <span class="eyebrow">Custom account boost</span>
+        <h2>Need something custom?</h2>
+        <p id="boostText"></p>
+      </div>
+      <a class="btn btn-lg js-telegram" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="m21.5 3.5-19 7.4 6.6 2.4L18 7l-7 8 7.5 5.5z"/></svg>DM <span class="js-telegram-handle"></span> on Telegram</a>
+    </div>
+  </section>
+
+  <section class="cta-band reveal">
+    <h2>Ready to skip the grind?</h2>
+    <p>Pick your package, check out in under a minute, and get playing.</p>
+    <div class="hero-cta">
+      <a href="#shop" class="btn btn-lg">Browse the shop</a>
+      <a class="btn btn-lg ghost js-discord" target="_blank" rel="noopener" hidden>Ask us on Discord</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <a href="/" class="logo js-logo"></a>
+      <div class="footer-links">
+        <a href="#shop">Shop</a>
+        <button class="link" data-account="orders">My account</button>
+        <a class="js-telegram" target="_blank" rel="noopener" hidden>Telegram <span class="js-telegram-handle"></span></a>
+        <a class="js-discord" target="_blank" rel="noopener" hidden>Discord</a>
+        <a id="supportEmail" hidden></a>
+      </div>
+    </div>
+    <p class="footer-fine">© <span id="year"></span> <span class="js-store-name"></span>. <span id="footerText"></span></p>
+  </footer>
+
+  <!-- Product -->
+  <div class="modal" data-modal="product" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box xl">
+      <button class="x" data-close aria-label="Close">&times;</button>
+      <div id="productBody"></div>
+    </div>
+  </div>
+
+  <!-- Cart drawer -->
+  <div class="modal drawer" data-modal="cart" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box">
+      <div class="drawer-head">
+        <h3>Your cart</h3>
+        <button class="x static" data-close aria-label="Close">&times;</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="drawer-foot" id="cartFoot">
+        <div class="row"><span>Subtotal</span><strong id="cartTotal"></strong></div>
+        <div class="row savings" id="cartSavings" hidden></div>
+        <button class="btn full btn-lg" id="toCheckout">Checkout</button>
+        <p class="fine" id="cartNote">Secure checkout · Fast delivery</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout -->
+  <div class="modal" data-modal="checkout" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box md">
+      <button class="x" data-close aria-label="Close">&times;</button>
+      <div id="checkoutBody"></div>
+    </div>
+  </div>
+
+  <!-- Sign up / sign in -->
+  <div class="modal" data-modal="auth" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box sm">
+      <button class="x" data-close aria-label="Close">&times;</button>
+      <div class="auth-head">
+        <div class="auth-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+        <h2 id="authTitle">Create your account</h2>
+        <p class="muted" id="authSub">Sign up to buy and track your orders.</p>
+      </div>
+      <div class="auth-tabs" role="tablist">
+        <button type="button" role="tab" data-auth-mode="signup" class="active">Sign up</button>
+        <button type="button" role="tab" data-auth-mode="login">Sign in</button>
+      </div>
+      <form id="authForm" class="form" novalidate>
+        <label class="js-signup-only"><span>Name <small>(optional)</small></span>
+          <input name="name" autocomplete="name" maxlength="60" placeholder="What should we call you?" /></label>
+        <label>Email
+          <input name="email" type="email" autocomplete="email" maxlength="200" placeholder="you@example.com" required /></label>
+        <label class="js-reset-only" hidden><span>Recovery key <small>(you saved it when you signed up)</small></span>
+          <input name="recoveryKey" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40" placeholder="xxxx-xxxx-xxxx-xxxx" class="mono" /></label>
+        <label><span id="pwLabel">Password</span>
+          <span class="pw-field">
+            <input name="password" type="password" autocomplete="new-password" maxlength="200" placeholder="At least 8 characters" required />
+            <button type="button" class="pw-toggle" id="pwToggle" aria-label="Show password">Show</button>
+          </span></label>
+        <button type="button" class="link-btn js-login-only" data-auth-mode="reset" hidden>Forgot your password?</button>
+        <p class="form-err" id="authErr" role="alert"></p>
+        <button class="btn btn-lg full" type="submit" id="authSubmit">Create account</button>
+        <p class="fine js-signup-only">We only use your email for your orders.</p>
+        <p class="fine js-reset-only" hidden>Lost your recovery key too?
+          <a class="js-telegram" target="_blank" rel="noopener">Message <span class="js-telegram-handle"></span> on Telegram</a><span class="js-no-telegram">Contact support</span> and we'll reset it for you.
+          <br /><button type="button" class="link-btn" data-auth-mode="login">Back to sign in</button></p>
+      </form>
+
+      <!-- shown once after sign-up / reset -->
+      <div class="key-view" id="keyView" hidden>
+        <div class="key-icon"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></svg></div>
+        <h2>Save your recovery key</h2>
+        <p class="muted">If you ever forget your password, this key lets you reset it yourself. We can't show it again, so screenshot it or save it somewhere safe.</p>
+        <div class="key-box"><code id="keyValue"></code><button type="button" class="btn sm" id="keyCopy">Copy</button></div>
+        <label class="key-check"><input type="checkbox" id="keySaved" /> I've saved my recovery key</label>
+        <button type="button" class="btn btn-lg full" id="keyContinue" disabled>Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- My account -->
+  <div class="modal" data-modal="account" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box md">
+      <button class="x" data-close aria-label="Close">&times;</button>
+      <div id="accountBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/store.js"></script>
+</body>
+</html>

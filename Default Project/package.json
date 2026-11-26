@@ -1,0 +1,15 @@
+{
+  "name": "q8milli-store",
+  "private": true,
+  "type": "module",
+  "description": "Q8Milli Store - storefront, customer accounts and admin panel on Netlify",
+  "scripts": {
+    "start": "node local-server.mjs"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12"
+  }
+}

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/admin.css" />
+</head>
+<body>
+  <!-- Login -->
+  <div class="login" id="loginView" hidden>
+    <form class="login-card" id="loginForm">
+      <div class="login-icon"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+      <h1>Admin sign in</h1>
+      <p class="muted">Only you can access this area.</p>
+      <input type="password" id="loginPw" placeholder="Password" autocomplete="current-password" required autofocus />
+      <button class="btn full" type="submit">Sign in</button>
+      <p class="err" id="loginErr"></p>
+      <div class="hint" id="setupHint" hidden>
+        No admin password set yet. In Netlify go to <b>Project configuration → Environment variables</b>, add <code>ADMIN_PASSWORD</code> (8+ characters), then redeploy.
+      </div>
+    </form>
+  </div>
+
+  <!-- App -->
+  <div class="app" id="app" hidden>
+    <aside class="side">
+      <div class="side-brand"><span id="brandName">Store</span><small>Admin</small></div>
+      <nav class="side-nav">
+        <button data-tab="dashboard" class="active"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</button>
+        <button data-tab="products"><svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8l9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>Products</button>
+        <button data-tab="orders"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>Orders<span class="pill" id="pendingPill" hidden></span></button>
+        <button data-tab="customers"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.2A6.5 6.5 0 0 1 21.5 20"/></svg>Customers</button>
+        <button data-tab="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
+        <button data-tab="preview"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="14" height="11" rx="1.5"/><path d="M6 19h6M9 15v4"/><rect x="17" y="9" width="5" height="11" rx="1"/></svg>Preview</button>
+      </nav>
+      <div class="side-foot">
+        <a href="/" target="_blank" rel="noopener" class="btn ghost sm full">View store ↗</a>
+        <button class="link" id="logoutBtn">Log out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- Dashboard -->
+      <section data-view="dashboard">
+        <header class="page-head"><div><h1>Dashboard</h1><p class="muted">Your store at a glance.</p></div>
+          <button class="btn" data-new-product>+ New product</button></header>
+        <div class="stat-grid" id="statGrid"></div>
+        <div class="panel">
+          <div class="panel-head"><h3>Revenue · last 14 days</h3><span class="muted" id="chartTotal"></span></div>
+          <div class="chart" id="chart"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>Recent orders</h3><button class="link" data-goto="orders">View all →</button></div>
+          <div id="recentOrders"></div>
+        </div>
+      </section>
+
+      <!-- Products -->
+      <section data-view="products" hidden>
+        <header class="page-head"><div><h1>Products</h1><p class="muted">Add, edit and upload media for your listings.</p></div>
+          <button class="btn" data-new-product>+ New product</button></header>
+        <div class="toolbar"><input class="input" id="productSearch" type="search" placeholder="Search products..." /></div>
+        <div class="product-list" id="productList"></div>
+      </section>
+
+      <!-- Orders -->
+      <section data-view="orders" hidden>
+        <header class="page-head"><div><h1>Orders</h1><p class="muted">Confirm payments and deliver accounts.</p></div></header>
+        <div class="toolbar">
+          <div class="seg" id="orderFilter"></div>
+          <input class="input" id="orderSearch" type="search" placeholder="Search by ID, email, contact..." />
+        </div>
+        <div class="panel flush"><div id="orderTable"></div></div>
+      </section>
+
+      <!-- Customers -->
+      <section data-view="customers" hidden>
+        <header class="page-head"><div><h1>Customers</h1><p class="muted">Everyone who signed up. Buyers must have an account to check out.</p></div></header>
+        <div class="toolbar">
+          <div class="seg" id="customerFilter"></div>
+          <input class="input" id="customerSearch" type="search" placeholder="Search by name, email, Telegram..." />
+        </div>
+        <div class="panel flush"><div id="customerTable"></div></div>
+      </section>
+
+      <!-- Settings -->
+      <section data-view="settings" hidden>
+        <header class="page-head"><div><h1>Settings</h1><p class="muted">Customize your storefront.</p></div>
+          <button class="btn" id="saveSettings">Save changes</button></header>
+        <form id="settingsForm" class="settings" autocomplete="off">
+          <div class="panel">
+            <h3>Branding</h3>
+            <div class="fields two">
+              <label>Store name<input class="input" name="storeName" maxlength="60" /></label>
+              <label>Accent color<div class="color-row"><input type="color" name="accent" /><span id="accentHex"></span></div></label>
+              <label>Currency symbol<input class="input" name="currency" maxlength="4" /></label>
+              <label>Logo <small>(optional, replaces text logo)</small><div class="slot" data-slot="logo" data-accept="image/*"></div></label>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Hero section</h3>
+            <div class="fields">
+              <label>Announcement bar <small>(leave empty to hide)</small><input class="input" name="announcement" maxlength="200" /></label>
+              <label>Small badge text<input class="input" name="heroKicker" maxlength="80" /></label>
+              <label>Headline <small>(text after the first ". " gets the gradient)</small><input class="input" name="heroTitle" maxlength="140" /></label>
+              <label>Subheadline<textarea class="input" name="heroSubtitle" rows="2" maxlength="320"></textarea></label>
+              <label>Background video or image <small>(MP4 recommended, plays muted on loop)</small><div class="slot wide" data-slot="heroVideo" data-accept="video/mp4,video/webm,video/quicktime,image/*"></div></label>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Stats <small class="muted">up to 4</small></h3>
+            <div data-repeater="stats"></div>
+          </div>
+          <div class="panel">
+            <h3>Payment methods</h3>
+            <p class="muted small">Customers pick one at checkout. The instructions are shown after they place the order (wallet address, tag, etc.).</p>
+            <div data-repeater="paymentMethods"></div>
+          </div>
+          <div class="panel">
+            <h3>Contact</h3>
+            <div class="fields two">
+              <label>Telegram username <small>(shows the "Custom boost" section)</small><input class="input" name="telegram" placeholder="rckmilli" maxlength="80" /></label>
+              <label>Custom boost text<input class="input" name="boostText" maxlength="300" /></label>
+              <label>Discord invite URL<input class="input" name="discordUrl" placeholder="https://discord.gg/..." maxlength="200" /></label>
+              <label>Support email<input class="input" name="supportEmail" type="email" maxlength="120" /></label>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Reviews</h3>
+            <div data-repeater="reviews"></div>
+          </div>
+          <div class="panel">
+            <h3>FAQ</h3>
+            <div data-repeater="faq"></div>
+          </div>
+          <div class="panel">
+            <h3>Footer</h3>
+            <label class="fields">Footer text<textarea class="input" name="footerText" rows="2" maxlength="400"></textarea></label>
+          </div>
+        </form>
+        <div class="panel">
+          <h3>Change admin password</h3>
+          <form id="pwForm" class="fields three">
+            <input class="input" type="password" name="current" placeholder="Current password" autocomplete="current-password" required />
+            <input class="input" type="password" name="new" placeholder="New password (8+ chars)" autocomplete="new-password" minlength="8" required />
+            <button class="btn ghost" type="submit">Update password</button>
+          </form>
+        </div>
+      </section>
+      <!-- Device preview -->
+      <section data-view="preview" hidden>
+        <header class="page-head"><div><h1>Device preview</h1><p class="muted">See exactly how your store looks on phones, tablets and computers. It's live, so you can tap around.</p></div>
+          <div class="seg" id="deviceSeg">
+            <button data-device="all" class="active">All</button>
+            <button data-device="phone">Phone</button>
+            <button data-device="tablet">Tablet</button>
+            <button data-device="desktop">Desktop</button>
+          </div>
+        </header>
+        <div class="devices" id="devices"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Product editor -->
+  <div class="modal" id="productModal">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box lg">
+      <div class="modal-head"><h2 id="editorTitle">New product</h2><button class="x" data-close>&times;</button></div>
+      <form id="productForm" class="editor" autocomplete="off">
+        <div class="editor-main">
+          <div class="fields">
+            <label>Title *<input class="input" name="title" maxlength="120" required placeholder="e.g. Pro Pack - $1B + Rank 500" /></label>
+            <div class="fields three">
+              <label>Platform<input class="input" name="platform" list="platformList" maxlength="40" placeholder="PC" /></label>
+              <label>Category<input class="input" name="category" list="categoryList" maxlength="40" placeholder="Accounts" /></label>
+              <label>Badge <small>(optional)</small><input class="input" name="badge" maxlength="24" placeholder="POPULAR" /></label>
+            </div>
+            <div class="fields three">
+              <label>Price *<input class="input" name="price" type="number" step="0.01" min="0" required /></label>
+              <label>Compare-at price <small>(strikethrough)</small><input class="input" name="compareAt" type="number" step="0.01" min="0" /></label>
+              <label>Stock <small>(empty = unlimited)</small><input class="input" name="stock" type="number" step="1" min="0" /></label>
+            </div>
+            <label>Short description<input class="input" name="short" maxlength="240" placeholder="One line shown on the product card" /></label>
+            <label>Features <small>(one per line)</small><textarea class="input" name="features" rows="5" placeholder="$1B in-game cash&#10;Rank 500&#10;All unlocks"></textarea></label>
+            <label>Full description<textarea class="input" name="description" rows="5" maxlength="6000"></textarea></label>
+          </div>
+        </div>
+        <div class="editor-side">
+          <h4>Images & videos</h4>
+          <p class="muted small">First item is the cover. Videos play on hover and in the gallery.</p>
+          <label class="drop" id="drop" role="button" tabindex="0" aria-label="Upload images and videos">
+            <input type="file" id="fileInput" multiple accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" hidden />
+            <svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+            <strong>Drop files here or click to upload</strong>
+            <small>Images (JPG, PNG, WEBP, GIF) up to 15 MB · Videos (MP4, WEBM, MOV) up to 500 MB</small>
+          </label>
+          <div class="media-grid" id="mediaGrid"></div>
+          <div class="toggles">
+            <label class="switch"><input type="checkbox" name="visible" /><span></span>Visible in store</label>
+            <label class="switch"><input type="checkbox" name="featured" /><span></span>Featured (shown first, glowing border)</label>
+          </div>
+        </div>
+        <div class="editor-foot">
+          <button type="button" class="btn danger ghost" id="deleteProduct">Delete</button>
+          <div class="spacer"></div>
+          <button type="button" class="btn ghost" data-close>Cancel</button>
+          <button type="submit" class="btn" id="saveProduct">Save product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <datalist id="platformList"></datalist>
+  <datalist id="categoryList"></datalist>
+
+  <!-- Order detail -->
+  <div class="modal" id="orderModal">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box md">
+      <div class="modal-head"><h2 id="orderTitle">Order</h2><button class="x" data-close>&times;</button></div>
+      <div id="orderBody"></div>
+    </div>
+  </div>
+
+  <!-- Customer detail -->
+  <div class="modal" id="customerModal">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box md">
+      <div class="modal-head"><h2 id="customerTitle">Customer</h2><button class="x" data-close>&times;</button></div>
+      <div id="customerBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/admin.js"></script>
+</body>
+</html>
